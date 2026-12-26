@@ -64,11 +64,17 @@ try {
   const storedHabit = { id: 'g1', name: 'Walk', createdOn: '2026-11-20', schedule: 'daily', kind: 'binary', goal: 1 }
   data.set('hexis-guest-v1', JSON.stringify({ journal: { habits: [storedHabit], logs: {}, affirmations: {} } }))
   blocked.add('hexis-guest-v1')
+  const original = data.get('hexis-guest-v1')
+  assert.equal(guest.claimGuestJournal('u1'), null)
+  assert.equal(guest.claimGuestJournal('u2'), null)
+  assert.equal(data.get('hexis-guest-v1'), original)
+  blocked.clear()
   const claim = guest.claimGuestJournal('u1')
   assert.equal(claim.journal.habits.length, 1)
-  assert.doesNotThrow(() => claim.finish())
-  blocked.clear()
-  console.log('PASS guest claim survives a read-only localStorage.setItem')
+  assert.equal(guest.claimGuestJournal('u2'), null)
+  claim.finish()
+  assert.equal(data.has('hexis-guest-v1'), false)
+  console.log('PASS read-only guest data stays local until an account claim can be saved')
 
   // P0-7: a legacy archive with no start date keeps historical scheduled totals
   // while the archived habit stays out of Today and the calendar.

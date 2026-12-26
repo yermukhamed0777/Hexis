@@ -28,7 +28,9 @@ export function claimGuestJournal(userId: string) {
   if (guest.mergeUserId && guest.mergeUserId !== userId) return null
   if (!guest.journal.habits.length && !Object.values(guest.journal.affirmations).some((note) => note.trim())) return null
   const claimed = JSON.stringify({ journal: guest.journal, mergeUserId: userId })
-  try { localStorage.setItem(key, claimed) } catch { /* The claim still lives for this session. */ }
+  // Account loading can continue without a merge. Never transfer an unclaimed
+  // journal when a second account could read the same guest slot later.
+  try { localStorage.setItem(key, claimed) } catch { return null }
   return {
     journal: guest.journal,
     finish() {

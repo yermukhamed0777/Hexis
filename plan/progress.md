@@ -126,3 +126,13 @@ Reviewed `ab94729`, `c4f8c2f` and `docs/pilot-7-day.md` before editing. Baseline
 
 After owner confirmation, commit `2c04903` was pushed (`c4f8c2f..2c04903 main -> main`); local HEAD and `origin/main` both equal `2c0490352d0e2da2adcac96dd16f5610511ae219`. CI run `45792998674` completed **success** in 2m4s with all steps green, including the new `Verify data-integrity and recovery scenarios` step and both artifact uploads. Vercel reported `Deployment has completed` for the same SHA (`2Bbjpx6eWDmyzVbgddHbFdxh86qD`). The CI-gated Pages run `45793323769` completed **success**. Post-deployment `npm run check:live` reported **8 PASS** lines against Vercel and GitHub Pages. The non-blocking Node 20 action notice recurred; all steps passed. No tag, release, visibility or licence change was made.
 
+
+### 2026-12-26 — P0-5 read-only guest migration
+
+Account loading continues when the guest claim cannot be saved. The journal stays
+local until storage permits an account-scoped claim. A regression test checks
+two accounts, retry after write access returns and successful cleanup.
+Node 24 passed npm ci, lint with warnings denied, build, test:logic, test:rls,
+test:e2e, test:integrity, test:pwa and verify:pages in an isolated checkout
+using headless Chromium and synthetic accounts. No hosted database was used.
+The P0-5 change awaits production rollout.
