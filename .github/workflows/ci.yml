@@ -30,6 +30,12 @@ jobs:
       - name: Type-check & build
         run: npm run build
 
+      - name: Verify production release gate
+        run: npm run test:verified-build
+
+      - name: Verify journal recovery rules
+        run: npm run test:journal-recovery
+
       - name: Verify pure logic rules
         run: npm run test:logic
 
