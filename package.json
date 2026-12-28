@@ -20,7 +20,10 @@
     "test:integrity": "node test/integrity.mjs",
     "test:logic": "node test/logic.mjs",
     "test:pwa": "node test/pwa.mjs",
-    "test:rls": "node test/rls.mjs"
+    "test:rls": "node test/rls.mjs",
+    "build:vercel": "node scripts/verified-build.mjs --run-build",
+    "test:verified-build": "node test/verified-build.test.mjs",
+    "test:journal-recovery": "node test/journal-recovery.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.119.2",
